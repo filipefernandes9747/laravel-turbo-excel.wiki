@@ -2,7 +2,7 @@
 
 Turbo-Excel is a high-performance, developer-friendly Excel & CSV handling engine for Laravel. This wiki contains detailed documentation for every concern and trait available in the package.
 
-## 🚀 Basic Usage
+## Basic Usage
 
 The easiest way to use Turbo-Excel is via the `TurboExcel` facade.
 
@@ -36,7 +36,7 @@ $batch = TurboExcel::import(new RemoteImport(), 'uploads/data.csv', disk: 's3');
 echo "Imported {$result->processed} rows!";
 ```
 
-## 📤 Export Concerns
+## Export Concerns
 Fast, memory-efficient exports for any data source.
 
 ### Data Sources
@@ -63,7 +63,7 @@ Fast, memory-efficient exports for any data source.
 
 ---
 
-## 📥 Import Concerns
+## Import Concerns
 Resilient, validator-backed imports that won't crash on large files.
 
 ### Core Processing
