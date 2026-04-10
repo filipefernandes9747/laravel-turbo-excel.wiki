@@ -150,7 +150,7 @@ class LoggingImport implements OnEachRow, RemembersRowNumber
     }
 }
 ```
-# ShouldQueue (Import)
+# ShouldQueue
 
 ## Interface / Signature
 ```php
@@ -244,7 +244,7 @@ class ResilientImport implements ToModel, WithValidation, SkipsOnFailure
     }
 }
 ```
-# Storage & Disks (Imports)
+# Storage & Disks
 
 ## Purpose
 Import files directly from any Laravel Storage disk (S3, Dropbox, FTP, etc.) without manually downloading them first.
@@ -512,7 +512,7 @@ class PreviewImport implements ToCollection, WithLimit
     }
 }
 ```
-# WithMapping (Import)
+# WithMapping
 
 ## Interface / Signature
 ```php
