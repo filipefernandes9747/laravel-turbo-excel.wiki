@@ -40,7 +40,7 @@ echo "Imported {$result->processed} rows!";
 Fast, memory-efficient exports for any data source.
 
 ### Data Sources
-- [FromQuery](export/FromQuery.md) - Best for large DB datasets (uses cursors/lazy reading).
+- [FromQuery](wiki/Export#fromquery) - Best for large DB datasets (uses cursors/lazy reading).
 - [FromCollection](export/FromCollection.md) - For in-memory collections.
 - [FromArray](export/FromArray.md) - For simple array data.
 - [FromGenerator](export/FromGenerator.md) - Flexible streaming sources.
