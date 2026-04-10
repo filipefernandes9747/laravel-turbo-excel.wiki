@@ -41,25 +41,25 @@ Fast, memory-efficient exports for any data source.
 
 ### Data Sources
 - [FromQuery](wiki/Export#fromquery) - Best for large DB datasets (uses cursors/lazy reading).
-- [FromCollection](export/FromCollection.md) - For in-memory collections.
-- [FromArray](export/FromArray.md) - For simple array data.
-- [FromGenerator](export/FromGenerator.md) - Flexible streaming sources.
+- [FromCollection](wiki/Export#fromcollection) - For in-memory collections.
+- [FromArray](wiki/Export#fromarray) - For simple array data.
+- [FromGenerator](wiki/Export#fromgenerator) - Flexible streaming sources.
 
 ### Customization & Formatting
-- [WithHeadings](export/WithHeadings.md) - Define header labels.
-- [WithMapping](export/WithMapping.md) - Transform models/rows before export.
-- [WithTitle](export/WithTitle.md) - Set worksheet tab names.
-- [WithColumnFormatting](export/WithColumnFormatting.md) - Excel number formats.
-- [WithStyles](export/WithStyles.md) - Fonts, colors, and backgrounds.
+- [WithHeadings](wiki/Export#withheadings) - Define header labels.
+- [WithMapping](wiki/Export#withmapping) - Transform models/rows before export.
+- [WithTitle](wiki/Export#withtitle) - Set worksheet tab names.
+- [WithColumnFormatting](wiki/Export#withcolumnformatting) - Excel number formats.
+- [WithStyles](wiki/Export#withstyles) - Fonts, colors, and backgrounds.
 
 ### Advanced Features
-- [WithMultipleSheets](export/WithMultipleSheets.md) - Multi-sheet XLSX.
-- [WithQuerySplitBySheet](export/WithQuerySplitBySheet.md) - Fast query-to-multiple-sheets splitting.
-- [WithAnonymization](export/WithAnonymization.md) - PII/GDPR data masking.
-- [WithChunkSize](export/WithChunkSize.md) - Fine-tune memory vs speed.
-- [WithDebug](export/WithDebug.md) - Performance logging for exports.
-- [WithCsvOptions](export/WithCsvOptions.md) - Delimiters, enclosures, and BOM.
-- [Exportable](export/Exportable.md) - Fluent API trait.
+- [WithMultipleSheets](wiki/Export#withmultiplesheets-xlsx-only) - Multi-sheet XLSX.
+- [WithQuerySplitBySheet](wiki/Export#withquerysplitbysheet) - Fast query-to-multiple-sheets splitting.
+- [WithAnonymization](wiki/Export#withanonymization) - PII/GDPR data masking.
+- [WithChunkSize](wiki/Export#withchunksize) - Fine-tune memory vs speed.
+- [WithDebug](wiki/Export#withdebug) - Performance logging for exports.
+- [WithCsvOptions](wiki/Export#withcsvoptions) - Delimiters, enclosures, and BOM.
+- [Exportable](wiki/Export#exportable-trait) - Fluent API trait.
 
 ---
 
@@ -67,33 +67,33 @@ Fast, memory-efficient exports for any data source.
 Resilient, validator-backed imports that won't crash on large files.
 
 ### Core Processing
-- [ToModel](import/ToModel.md) - Persist rows directly to Eloquent.
-- [ToCollection](import/ToCollection.md) - Collect processed rows in memory (Sync only).
-- [OnEachRow](import/OnEachRow.md) - Per-row callback logic.
-- [OnEachChunk](import/OnEachChunk.md) - Per-chunk callback logic.
+- [ToModel](wiki/Import#importable-trait) - Persist rows directly to Eloquent.
+- [ToCollection](wiki/Import#importable-trait) - Collect processed rows in memory (Sync only).
+- [OnEachRow](wiki/Import#importable-trait) - Per-row callback logic.
+- [OnEachChunk](wiki/Import#importable-trait) - Per-chunk callback logic.
 
 ### Structural Control
-- [WithHeaderRow](import/WithHeaderRow.md) - Access data by header labels.
-- [WithNormalizedHeaders](import/WithNormalizedHeaders.md) - Clean up messy spreadsheet titles.
-- [WithHeaderValidation](import/WithHeaderValidation.md) - Fail early on bad file structure.
-- [WithStartRow](import/WithStartRow.md) - Skip banner/junk rows.
-- [WithLimit](import/WithLimit.md) - Preview or cap imports.
+- [WithHeaderRow](wiki/Import#importable-trait) - Access data by header labels.
+- [WithNormalizedHeaders](wiki/Import#importable-trait) - Clean up messy spreadsheet titles.
+- [WithHeaderValidation](wiki/Import#importable-trait) - Fail early on bad file structure.
+- [WithStartRow](wiki/Import#importable-trait) - Skip banner/junk rows.
+- [WithLimit](wiki/Import#importable-trait) - Preview or cap imports.
 
 ### Logic & Performance
-- [WithMapping](import/WithMapping.md) - Format data before validation.
-- [WithValidation](import/WithValidation.md) - Native Laravel validation rules.
-- [WithBatchInserts](import/WithBatchInserts.md) - Speed up saves via bulk SQL inserts.
-- [WithUpserts](import/WithUpserts.md) - Update-or-Insert bulk operations.
-- [WithUpsertColumns](import/WithUpsertColumns.md) - Control which fields update on collision.
-- [WithChunkReading](import/WithChunkReading.md) - Performance tuning and queue splitting.
-- [WithProgress](import/WithProgress.md) - Track real-time percentage completion.
-- [ShouldQueue](import/ShouldQueue.md) - Background processing.
-- [Storage & Disks](import/StorageImport.md) - Import directly from S3, FTP, etc.
+- [WithMapping](wiki/Import#importable-trait) - Format data before validation.
+- [WithValidation](wiki/Import#importable-trait) - Native Laravel validation rules.
+- [WithBatchInserts](wiki/Import#importable-trait) - Speed up saves via bulk SQL inserts.
+- [WithUpserts](wiki/Import#importable-trait) - Update-or-Insert bulk operations.
+- [WithUpsertColumns](wiki/Import#importable-trait) - Control which fields update on collision.
+- [WithChunkReading](wiki/Import#importable-trait) - Performance tuning and queue splitting.
+- [WithProgress](wiki/Import#importable-trait) - Track real-time percentage completion.
+- [ShouldQueue](wiki/Import#importable-trait) - Background processing.
+- [Storage & Disks](wiki/Import#importable-trait) - Import directly from S3, FTP, etc.
 
 ### Error Handling & Utilities
-- [SkipsOnFailure](import/SkipsOnFailure.md) - Catch errors and continue.
-- [LogsFailuresToCsv](import/LogsFailuresToCsv.md) - Automated CSV logging of failed rows.
-- [SkipsEmptyRows](import/SkipsEmptyRows.md) - Silently ignore blank lines.
-- [RemembersRowNumber](import/RemembersRowNumber.md) - Track physical row index.
-- [Importable](import/Importable.md) - Fluent API trait.
-- [WithMetrics](import/WithMetrics.md) - Detailed performance logs.
+- [SkipsOnFailure](wiki/Import#importable-trait) - Catch errors and continue.
+- [LogsFailuresToCsv](wiki/Import#importable-trait) - Automated CSV logging of failed rows.
+- [SkipsEmptyRows](wiki/Import#importable-trait) - Silently ignore blank lines.
+- [RemembersRowNumber](wiki/Import#importable-trait) - Track physical row index.
+- [Importable](wiki/Import#importable-trait) - Fluent API trait.
+- [WithMetrics](wiki/Import#importable-trait) - Detailed performance logs.
