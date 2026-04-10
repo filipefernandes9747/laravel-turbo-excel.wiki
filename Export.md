@@ -186,7 +186,7 @@ class UsersExport implements FromQuery
     }
 }
 ```
-# WithAnonymization 🛡️
+# WithAnonymization
 
 ## Interface / Signature
 ```php
