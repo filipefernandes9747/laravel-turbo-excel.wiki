@@ -470,7 +470,7 @@ class MonthlyReport implements WithMultipleSheets
     }
 }
 ```
-# WithQuerySplitBySheet ⚡
+# WithQuerySplitBySheet
 
 ## Interface / Signature
 ```php
