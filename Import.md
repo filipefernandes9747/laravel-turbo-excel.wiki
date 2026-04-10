@@ -244,7 +244,7 @@ class ResilientImport implements ToModel, WithValidation, SkipsOnFailure
     }
 }
 ```
-# Storage & Disks (Imports) ☁️
+# Storage & Disks (Imports)
 
 ## Purpose
 Import files directly from any Laravel Storage disk (S3, Dropbox, FTP, etc.) without manually downloading them first.
@@ -628,7 +628,7 @@ class CleanHeadersImport implements WithNormalizedHeaders, WithHeaderRow
     }
 }
 ```
-# WithProgress 📊
+# WithProgress
 
 ## Interface / Signature
 ```php
