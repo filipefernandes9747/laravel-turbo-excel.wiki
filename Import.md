@@ -809,3 +809,77 @@ class StrictImport implements WithMapping, WithValidation
     }
 }
 ```
+
+```
+# WithProgressBar
+
+The `WithProgressBar` concern allows you to display a real-time progress bar in your Laravel console commands during a synchronous import.
+
+## Usage
+
+1.  Implement the `TurboExcel\Import\Concerns\WithProgressBar` interface in your import class.
+2.  Use the `TurboExcel\Import\Traits\Importable` trait to enable fluent progress bar binding.
+
+```php
+namespace App\Imports;
+
+use App\Models\User;
+use TurboExcel\Import\Concerns\ToModel;
+use TurboExcel\Import\Concerns\WithProgressBar;
+use TurboExcel\Import\Traits\Importable;
+
+class UsersImport implements ToModel, WithProgressBar
+{
+    use Importable;
+
+    public function model(array $row)
+    {
+        return new User([
+            'name'  => $row[0],
+            'email' => $row[1],
+        ]);
+    }
+}
+```
+
+## Implementation in Command
+
+In your console command, you can use the `withProgressBar()` method to bind the output to the import.
+
+```php
+public function handle()
+{
+    $import = (new UsersImport)->withProgressBar($this);
+
+    TurboExcel::import($import, 'users.csv');
+}
+```
+
+## How it Works
+
+When `WithProgressBar` is implemented:
+-   **Automatic Scanning**: TurboExcel will perform a fast pre-scan of the file to determine the total number of rows.
+-   **Initialization**: The progress bar is automatically initialized with the correct total steps and started.
+-   **Progression**: The bar advances automatically after each row is successfully processed.
+-   **Completion**: The bar is automatically finished when the import completes.
+
+## Supported Output Types
+
+The `withProgressBar()` method is flexible and accepts:
+-   A `Command` instance (`$this`)
+-   An `OutputInterface`
+-   An existing `ProgressBar` instance
+
+```php
+// Using a specific output
+$import->withProgressBar($this->output);
+
+// Using a custom ProgressBar instance
+$bar = $this->output->createProgressBar();
+$bar->setFormat('verbose');
+$import->withProgressBar($bar);
+```
+
+> [!NOTE]
+> Progress bars are only supported for **synchronous** imports. For queued imports, use the `WithProgress` concern (Cache-based) instead.
+```
