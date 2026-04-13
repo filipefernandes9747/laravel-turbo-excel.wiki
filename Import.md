@@ -811,6 +811,8 @@ class StrictImport implements WithMapping, WithValidation
 ```
 
 ```
+
+
 # WithProgressBar
 
 The `WithProgressBar` concern allows you to display a real-time progress bar in your Laravel console commands during a synchronous import.
