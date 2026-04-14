@@ -41,3 +41,34 @@ class UsersExport implements FromCollection, WithProperties
 | `keywords` | Tags for searching. |
 | `description` | A brief summary of the content. |
 | `category` | The classification of the document. |
+
+
+# WithStrictNullComparison concen
+
+The `WithStrictNullComparison` concern ensures that `null` values in your data are handled strictly during the export process.
+
+## Why use it?
+By default, PHP might loosely compare `null` to empty strings in some contexts, or you might want to ensure that a `null` value in a database column is explicitly distinguishable from an empty string in the generated spreadsheet.
+
+## Usage
+
+```php
+use TurboExcel\Concerns\WithStrictNullComparison;
+use TurboExcel\Concerns\FromArray;
+
+class StrictExport implements FromArray, WithStrictNullComparison
+{
+    public function array(): array
+    {
+        return [
+            ['id' => 1, 'note' => 'Has note'],
+            ['id' => 2, 'note' => ''],   // Empty string
+            ['id' => 3, 'note' => null], // Null value
+        ];
+    }
+}
+```
+
+## Benefits
+- **Data Integrity:** Ensures that blank cells in Excel accurately represent `null` values from your database or data source.
+- **Precision:** Critical for financial or statistical data where `0`, `""` (empty string), and `null` have different mathematical or logical meanings.
