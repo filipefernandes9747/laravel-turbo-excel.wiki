@@ -662,3 +662,50 @@ class StrictExport implements FromArray, WithStrictNullComparison
 ## Benefits
 - **Data Integrity:** Ensures that blank cells in Excel accurately represent `null` values from your database or data source.
 - **Precision:** Critical for financial or statistical data where `0`, `""` (empty string), and `null` have different mathematical or logical meanings.
+
+
+# WithColumnWidths
+
+The `WithColumnWidths` concern allows you to manually set the widths for specific columns in your XLSX exports.
+
+## Why use it?
+While automatic column sizing sounds convenient, it requires counting the characters in every single cell of every row, which significantly degrades performance during large streaming exports. `WithColumnWidths` provides a high-performance alternative by allowing you to define static widths.
+
+## Usage
+
+Implement the `WithColumnWidths` interface in your export class:
+
+```php
+namespace App\Exports;
+
+use TurboExcel\Concerns\FromArray;
+use TurboExcel\Concerns\WithColumnWidths;
+
+class UsersExport implements FromArray, WithColumnWidths
+{
+    public function array(): array
+    {
+        return [
+            ['Name', 'Email', 'Biography'],
+            ['Alice', 'alice@example.com', 'A very long biography that would benefit from a wider column.'],
+        ];
+    }
+
+    public function columnWidths(): array
+    {
+        return [
+            'A' => 20,
+            'B' => 30,
+            'C' => 50,
+        ];
+    }
+}
+```
+
+## Key features
+- **Column Indices:** You can use column letters (e.g., `'A'`, `'B'`) or 1-based numerical indices (e.g., `1`, `2`).
+- **Performance:** Column widths are set once in the sheet metadata, keeping the row-streaming loop incredibly fast.
+- **Precision:** Units are based on the standard Excel character width.
+
+> [!NOTE]
+> This concern is currently only supported for **XLSX** exports. CSV exports will ignore these settings.
