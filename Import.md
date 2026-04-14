@@ -914,50 +914,9 @@ $import->withProgressBar($bar);
 
 > [!NOTE]
 > Progress bars are only supported for **synchronous** imports. For queued imports, use the `WithProgress` concern (Cache-based) instead.
-```
 
-# WithProgressBar
 
-The `WithProgressBar` concern allows you to integrate a console progress bar (e.g., from Symfony/Laravel Artisan commands) into the synchronization import process.
-
-## Interface
-
-`TurboExcel\Import\Concerns\WithProgressBar`
-
-## Usage
-
-Implement the `getProgressBar()` method to return an instance of `Symfony\Component\Console\Helper\ProgressBar`. The importer will automatically set the maximum number of steps based on the file's row count and advance the bar as rows are processed.
-
-### Example
-
-```php
-use TurboExcel\Import\Concerns\WithProgressBar;
-use Symfony\Component\Console\Helper\ProgressBar;
-
-class UsersImport implements WithProgressBar
-{
-    private ProgressBar $progressBar;
-
-    public function __construct(ProgressBar $progressBar)
-    {
-        $this->progressBar = $progressBar;
-    }
-
-    public function getProgressBar(): ProgressBar
-    {
-        return $this->progressBar;
-    }
-}
-```
-
-### In your Artisan Command
-
-```php
-$bar = $this->output->createProgressBar();
-TurboExcel::import(new UsersImport($bar), 'users.xlsx');
-```
-
-# WithMultipleSheets (Import)
+# WithMultipleSheets
 
 The `WithMultipleSheets` concern allows you to import multiple worksheets from a single XLSX file. Each sheet can have its own import logic, headers, and validation.
 
