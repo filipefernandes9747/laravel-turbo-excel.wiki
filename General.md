@@ -169,3 +169,68 @@ class FastImport implements WithHeaderRow, WithTranslation
 - **Clean Code:** Keep your concern classes clean of `__()` or `trans()` calls.
 - **Decoupling:** Change labels in your language files without touching your export logic.
 
+# WithAnonymization
+
+The `WithAnonymization` concern allows you to declaratively mask sensitive data (PII/GDPR) across your processing pipeline.
+
+## Feature Overview
+- **Shared Concern:** Works for both Exports and Imports.
+- **In-place replacement:** Uses a high-performance loop to replace sensitive values before they are written (export) or persisted (import).
+- **Conditional:** Can be toggled dynamically based on environment or user permissions.
+
+## Usage
+
+Implement the interface and define which columns should be masked.
+
+```php
+namespace App\Exports;
+
+use TurboExcel\Concerns\FromArray;
+use TurboExcel\Concerns\WithAnonymization;
+
+class UsersExport implements FromArray, WithAnonymization
+{
+    public function array(): array
+    {
+        return [
+            ['id' => 1, 'name' => 'John Doe', 'email' => 'john@example.com'],
+        ];
+    }
+
+    /**
+     * Optional: Determine if anonymization should run. 
+     * Defaults to true if this method is not present.
+     */
+    public function isAnonymizationEnabled(): bool
+    {
+        return app()->environment('production');
+    }
+
+    /**
+     * Column keys to mask.
+     */
+    public function anonymizeColumns(): array
+    {
+        return ['name', 'email'];
+    }
+
+    /**
+     * Replacement string (default is empty string).
+     */
+    public function anonymizeReplacement(): string
+    {
+        return '[HIDDEN]';
+    }
+}
+```
+
+## How it works
+
+### For Exports
+The masking occurs after results are mapped but before they are passed to the spreadsheet writer. This ensures that sensitive data never enters the generated file.
+
+### For Imports
+The masking occurs after the row has been mapped to its associative keys but **before** it is passed to `RowValidator` or `model()`. This allows you to "scrub" data before it touches your database or is validated.
+
+> [!CAUTION]
+> If you perform validation on anonymized fields, ensure your validation rules allow for the replacement string (e.g., if you replace an email with `[HIDDEN]`, a standard `email` validation rule will fail).
