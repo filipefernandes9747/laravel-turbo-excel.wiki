@@ -43,7 +43,7 @@ class UsersExport implements FromCollection, WithProperties
 | `category` | The classification of the document. |
 
 
-# WithStrictNullComparison concen
+# WithStrictNullComparison
 
 The `WithStrictNullComparison` concern ensures that `null` values in your data are handled strictly during the export process.
 
