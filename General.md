@@ -74,7 +74,7 @@ If an exception is thrown during the pipeline:
 - **SkipsOnError (Import Only):** Designed specifically for row-level processing errors. It allows the import to *continue* for subsequent rows.
 - **WithErrorHandling (Import & Export):** A more global handler for the entire process. Use it for fatal errors or when you want a single place to log all failures.
 
-# WithLimit concern
+# WithLimit
 
 The `WithLimit` concern allows you to cap the number of rows processed during either an **Export** or an **Import**.
 
