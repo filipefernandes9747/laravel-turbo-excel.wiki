@@ -1205,3 +1205,42 @@ class UsersExport implements FromCollection, WithColumnWidths
 - Standard Excel width for a clear readability of emails is usually around `40` to `50`.
 - Dates usually look best around `15` to `20`.
 - If you don't define a width for a column, it will use the default Excel width (usually around `9.14`).
+
+# WithInsertStrategy concern
+
+The `WithInsertStrategy` concern allows you to explicitly define how your models should be persisted to the database.
+
+## Usage
+You must return one of the cases from the `InsertStrategy` Enum.
+
+```php
+use TurboExcel\Import\Concerns\WithInsertStrategy;
+use TurboExcel\Enums\InsertStrategy;
+use TurboExcel\Import\Concerns\ToModel;
+
+class SyncedImport implements ToModel, WithInsertStrategy
+{
+    public function insertStrategy(): InsertStrategy
+    {
+        // Choose between INSERT, UPDATE, or UPSERT
+        return InsertStrategy::UPSERT;
+    }
+
+    public function model(array $row)
+    {
+        return new User($row);
+    }
+}
+```
+
+## Strategies
+
+| Strategy | Description |
+| :--- | :--- |
+| `InsertStrategy::INSERT` | (Default) Uses batch or single inserts. Fails if duplicates exist based on DB constraints. |
+| `InsertStrategy::UPDATE` | Attempts to update records based on their primary key. |
+| `InsertStrategy::UPSERT` | Uses Eloquent's `upsert()` method to either insert new records or update existing ones based on unique constraints. |
+
+## Notes on Performance
+`UPSERT` is generally the most efficient strategy for synchronizing large datasets as it performs both operations in a single optimized database call.
+
