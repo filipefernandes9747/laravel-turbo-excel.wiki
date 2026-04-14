@@ -35,6 +35,10 @@ $batch = TurboExcel::import(new RemoteImport(), 'uploads/data.csv', disk: 's3');
 
 echo "Imported {$result->processed} rows!";
 ```
+## General Concerns
+
+- [WithEvents](wiki/General#withevents) - Hook into the lifecycle of an export or import by registering event listeners.
+
 
 ## Export Concerns
 Fast, memory-efficient exports for any data source.
