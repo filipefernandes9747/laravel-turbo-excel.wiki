@@ -73,10 +73,12 @@ Resilient, validator-backed imports that won't crash on large files.
 ### Core Processing
 - [ToModel](wiki/Import#tomodel) - Persist rows directly to Eloquent.
 - [ToCollection](wiki/Import#tocollection) - Collect processed rows in memory (Sync only).
+- [ToArray](wiki/Import#toarray) - Collect processed rows in memory and return a array (Sync only).
 - [OnEachRow](wiki/Import#oneachrow) - Per-row callback logic.
 - [OnEachChunk](wiki/Import#oneachchunk) - Per-chunk callback logic.
 
 ### Structural Control
+- [WithMultipleSheets](wiki/Import#withmultiplesheets) - Multi-sheet XLSX.
 - [WithHeaderRow](wiki/Import#withheaderrow) - Access data by header labels.
 - [WithNormalizedHeaders](wiki/Import#withnormalizedheaders) - Clean up messy spreadsheet titles.
 - [WithHeaderValidation](wiki/Import#withheadervalidation) - Fail early on bad file structure.
@@ -101,3 +103,5 @@ Resilient, validator-backed imports that won't crash on large files.
 - [RemembersRowNumber](wiki/Import#remembersrownumber) - Track physical row index.
 - [Importable](wiki/Import#importable-trait) - Fluent API trait.
 - [WithMetrics](wiki/Import#withmetrics) - Detailed performance logs.
+- [SkipsUnknownSheets](wiki/Import#skipsunknownsheets) - Silently ignore sheets unknown.
+- [SkipsOnError](wiki/Import#skipsonerror) - Silently ignore erors.
