@@ -67,33 +67,33 @@ Fast, memory-efficient exports for any data source.
 Resilient, validator-backed imports that won't crash on large files.
 
 ### Core Processing
-- [ToModel](wiki/Import#importable-trait) - Persist rows directly to Eloquent.
-- [ToCollection](wiki/Import#importable-trait) - Collect processed rows in memory (Sync only).
-- [OnEachRow](wiki/Import#importable-trait) - Per-row callback logic.
-- [OnEachChunk](wiki/Import#importable-trait) - Per-chunk callback logic.
+- [ToModel](wiki/Import#tomodel) - Persist rows directly to Eloquent.
+- [ToCollection](wiki/Import#tocollection) - Collect processed rows in memory (Sync only).
+- [OnEachRow](wiki/Import#oneachrow) - Per-row callback logic.
+- [OnEachChunk](wiki/Import#oneachchunk) - Per-chunk callback logic.
 
 ### Structural Control
-- [WithHeaderRow](wiki/Import#importable-trait) - Access data by header labels.
-- [WithNormalizedHeaders](wiki/Import#importable-trait) - Clean up messy spreadsheet titles.
-- [WithHeaderValidation](wiki/Import#importable-trait) - Fail early on bad file structure.
-- [WithStartRow](wiki/Import#importable-trait) - Skip banner/junk rows.
-- [WithLimit](wiki/Import#importable-trait) - Preview or cap imports.
+- [WithHeaderRow](wiki/Import#withheaderrow) - Access data by header labels.
+- [WithNormalizedHeaders](wiki/Import#withnormalizedheaders) - Clean up messy spreadsheet titles.
+- [WithHeaderValidation](wiki/Import#withheadervalidation) - Fail early on bad file structure.
+- [WithStartRow](wiki/Import#withstartrow) - Skip banner/junk rows.
+- [WithLimit](wiki/Import#withlimit) - Preview or cap imports.
 
 ### Logic & Performance
-- [WithMapping](wiki/Import#importable-trait) - Format data before validation.
-- [WithValidation](wiki/Import#importable-trait) - Native Laravel validation rules.
-- [WithBatchInserts](wiki/Import#importable-trait) - Speed up saves via bulk SQL inserts.
-- [WithUpserts](wiki/Import#importable-trait) - Update-or-Insert bulk operations.
-- [WithUpsertColumns](wiki/Import#importable-trait) - Control which fields update on collision.
-- [WithChunkReading](wiki/Import#importable-trait) - Performance tuning and queue splitting.
-- [WithProgress](wiki/Import#importable-trait) - Track real-time percentage completion.
-- [ShouldQueue](wiki/Import#importable-trait) - Background processing.
-- [Storage & Disks](wiki/Import#importable-trait) - Import directly from S3, FTP, etc.
+- [WithMapping](wiki/Import#withmapping) - Format data before validation.
+- [WithValidation](wiki/Import#withvalidation) - Native Laravel validation rules.
+- [WithBatchInserts](wiki/Import#withbatchinserts) - Speed up saves via bulk SQL inserts.
+- [WithUpserts](wiki/Import#withupserts) - Update-or-Insert bulk operations.
+- [WithUpsertColumns](wiki/Import#withupsertcolumns) - Control which fields update on collision.
+- [WithChunkReading](wiki/Import#withchunkreading) - Performance tuning and queue splitting.
+- [WithProgress](wiki/Import#withprogress) - Track real-time percentage completion.
+- [ShouldQueue](wiki/Import#shouldqueue) - Background processing.
+- [Storage & Disks](wiki/Import#storage--disks) - Import directly from S3, FTP, etc.
 
 ### Error Handling & Utilities
-- [SkipsOnFailure](wiki/Import#importable-trait) - Catch errors and continue.
-- [LogsFailuresToCsv](wiki/Import#importable-trait) - Automated CSV logging of failed rows.
-- [SkipsEmptyRows](wiki/Import#importable-trait) - Silently ignore blank lines.
-- [RemembersRowNumber](wiki/Import#importable-trait) - Track physical row index.
+- [SkipsOnFailure](wiki/Import#skipsonfailure) - Catch errors and continue.
+- [LogsFailuresToCsv](wiki/Import#logsfailurestocsv-trait) - Automated CSV logging of failed rows.
+- [SkipsEmptyRows](wiki/Import#skipsemptyrows) - Silently ignore blank lines.
+- [RemembersRowNumber](wiki/Import#remembersrownumber) - Track physical row index.
 - [Importable](wiki/Import#importable-trait) - Fluent API trait.
-- [WithMetrics](wiki/Import#importable-trait) - Detailed performance logs.
+- [WithMetrics](wiki/Import#withmetrics) - Detailed performance logs.
