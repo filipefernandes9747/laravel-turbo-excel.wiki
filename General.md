@@ -73,3 +73,54 @@ If an exception is thrown during the pipeline:
 ## Difference from SkipsOnError
 - **SkipsOnError (Import Only):** Designed specifically for row-level processing errors. It allows the import to *continue* for subsequent rows.
 - **WithErrorHandling (Import & Export):** A more global handler for the entire process. Use it for fatal errors or when you want a single place to log all failures.
+
+# WithLimit concern
+
+The `WithLimit` concern allows you to cap the number of rows processed during either an **Export** or an **Import**.
+
+## Usage (Export)
+When exporting, `WithLimit` ensures that the resulting file contains no more than the specified number of data rows.
+
+```php
+use TurboExcel\Concerns\WithLimit;
+use TurboExcel\Concerns\FromQuery;
+
+class TopSalesExport implements FromQuery, WithLimit
+{
+    public function query()
+    {
+        return Sale::orderByDesc('amount');
+    }
+
+    public function limit(): int
+    {
+        return 1000; // Only export the top 1000 sales
+    }
+}
+```
+
+## Usage (Import)
+When importing, `WithLimit` stops the import process once the limit is reached. This is useful for testing or processing partial datasets.
+
+```php
+use TurboExcel\Import\Concerns\ToModel;
+use TurboExcel\Import\Concerns\WithLimit;
+
+class UsersImport implements ToModel, WithLimit
+{
+    public function model(array $row)
+    {
+        return new User([...]);
+    }
+
+    public function limit(): int
+    {
+        return 100; // Only import the first 100 users from the file
+    }
+}
+```
+
+## Difference from WithChunkSize
+- **WithLimit:** Controls the **Total** number of rows processed.
+- **WithChunkSize:** Controls how many rows are kept in memory at once during processing.
+- You can (and often should) use both together for maximum performance.
