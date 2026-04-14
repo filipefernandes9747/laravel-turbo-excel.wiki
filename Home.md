@@ -18,22 +18,22 @@ Master the core methods available via the `TurboExcel` facade:
 Learn how to define your export classes and customize the output.
 
 **Data Sources:**
-- [FromArray](FromArray) / [FromCollection](FromCollection) / [FromGenerator](FromGenerator) / [FromQuery](FromQuery)
-- [Exportable](Exportable) Trait
+- [FromArray](wiki/Export#fromarray) / [FromCollection](wiki/Export#fromcollection) / [FromGenerator](wiki/Export#fromgenerator) / [FromQuery](wiki/Export#fromquery)
+- [Exportable](wiki/Export#exportable-trait) Trait
 
 **Structure & Layout:**
-- [WithHeadings](WithHeadings) / [WithMapping](WithMapping) / [WithTitle](WithTitle)
-- **New:** [WithColumnWidths](WithColumnWidths) - Fine-tune column presentation without a performance hit.
+- [WithHeadings](wiki/Export#withheadings) / [WithMapping](wiki/Export#withmapping) / [WithTitle](WithTitle)
+- **New:** [WithColumnWidths](wiki/Export#withcolumnwidths) - Fine-tune column presentation without a performance hit.
 
 **Styling & Formatting:**
-- [WithStyles](WithStyles) - Professional cell and row styling.
-- [WithColumnFormatting](WithColumnFormatting) - Data types and masks.
+- [WithStyles](wiki/Export#withstyles) - Professional cell and row styling.
+- [WithColumnFormatting](wiki/Export#withcolumnformatting) - Data types and masks.
 
 **Advanced Export:**
-- [WithMultipleSheets](WithMultipleSheets)
-- **New:** [WithProperties](WithProperties) - Add professional metadata (Title, Author, Subject).
-- **New:** [WithStrictNullComparison](WithStrictNullComparison) - Precise control over empty data.
-- **New:** [WithLimit (Export)](WithLimit) - Cap your output rows.
+- [WithMultipleSheets](wiki/Export#withmultiplesheets-xlsx-only)
+- **New:** [WithProperties](wiki/Export#withproperties) - Add professional metadata (Title, Author, Subject).
+- **New:** [WithStrictNullComparison](wiki/Export#withstrictnullcomparison) - Precise control over empty data.
+- **New:** [WithLimit](wiki/General#withlimit) - Cap your output rows.
 
 ---
 
@@ -41,40 +41,40 @@ Learn how to define your export classes and customize the output.
 High-speed data ingestion designed for reliability.
 
 **Core Processing:**
-- [ToModel](ToModel) / [ToCollection](ToCollection) / [ToArray](ToArray)
-- [OnEachRow](OnEachRow) / [OnEachChunk](OnEachChunk)
-- [WithHeaderRow](WithHeaderRow) / [WithStartRow](WithStartRow)
-- [WithChunkReading](WithChunkReading)
-- [Importable](Importable) Trait
+- [ToModel](wiki/Import#tomodel) / [ToCollection](wiki/Import#tocollection) / [ToArray](wiki/Import#toarray)
+- [OnEachRow](wiki/Import#oneachrow) / [OnEachChunk](wiki/Import#oneachchunk)
+- [WithHeaderRow](wiki/Import#withheaderrow) / [WithStartRow](wiki/Import#withstartrow)
+- [WithChunkReading](wiki/Import#withchunkreading)
+- [Importable](wiki/Import#importable-trait) Trait
 
 **Logic & Control:**
-- [SkipsEmptyRows](SkipsEmptyRows) / [RemembersRowNumber](RemembersRowNumber) / [SkipsUnknownSheets](SkipsUnknownSheets)
-- [WithMetrics](WithMetrics) - Detailed performance logging.
-- [WithProgress](WithProgress) / [WithProgressBar](WithProgressBar)
-- **New:** [WithRowFilter](WithRowFilter) - Skip garbage data before it hits your pipeline.
-- **New:** [RemembersFullRow](RemembersFullRow) - Access raw row data for complex logic.
+- [SkipsEmptyRows](wiki/Import#skipsemptyrows) / [RemembersRowNumber](wiki/Import#remembersrownumber) / [SkipsUnknownSheets](wiki/Import#skipsunknownsheets)
+- [WithMetrics](wiki/Import#withmetrics) - Detailed performance logging.
+- [WithProgress](wiki/Import#withprogress) / [WithProgressBar](wiki/Import#withprogressbar)
+- **New:** [WithRowFilter](wiki/Import#withrowfilter) - Skip garbage data before it hits your pipeline.
+- **New:** [RemembersFullRow](wiki/Import#remembersfullrow) - Access raw row data for complex logic.
 
 **Persistence & Performance:**
-- [ShouldQueue](ShouldQueue) - Background processing.
-- [WithBatchInserts](WithBatchInserts)
-- **New:** [WithBatchSize](WithBatchSize) - Standardized alias for batch control.
-- **New:** [WithInsertStrategy](WithInsertStrategy) - Choose between `INSERT`, `UPDATE`, or `UPSERT`.
-- [WithLimit](WithLimit) - Cap your imported rows.
+- [ShouldQueue](wiki/Import#shouldqueue) - Background processing.
+- [WithBatchInserts](wiki/Import#withbatchinserts)
+- **New:** [WithBatchSize](wiki/Import#withbatchsize) - Standardized alias for batch control.
+- **New:** [WithInsertStrategy](wiki/Import#withinsertstrategy) - Choose between `INSERT`, `UPDATE`, or `UPSERT`.
+- [WithLimit](wiki/Import#withlimit) - Cap your imported rows.
 
 **Error & Validation:**
-- [SkipsOnFailure](SkipsOnFailure) / [SkipsOnError](SkipsOnError)
-- [WithValidation](WithValidation) / [WithHeaderValidation](WithHeaderValidation)
-- **New:** [SkipsOnValidation](SkipsOnValidation) - Gracefully handle data errors.
+- [SkipsOnFailure](wiki/Import#skipsonfailure) / [SkipsOnError](wiki/Import#skipsonerror)
+- [WithValidation](wiki/Import#withvalidation) / [WithHeaderValidation](wiki/Import#withheadervalidation)
+- **New:** [SkipsOnValidation](wiki/Import#skipsonvalidation) - Gracefully handle data errors.
 
 ---
 
 ### Global Concerns
 Features that apply to both Import and Export.
 
-- **New:** [WithTranslation](WithTranslation) - Painless localization of headings and keys.
-- **New:** [WithErrorHandling](WithErrorHandling) - Unified error management pipeline.
-- [WithEvents](WithEvents) - Lifecycle hooks for custom logic.
-- [WithAnonymization](WithAnonymization) - Secure your data during processing.
+- **New:** [WithTranslation](wiki/General#withtranslation) - Painless localization of headings and keys.
+- **New:** [WithErrorHandling](wiki/General#witherrorhandling) - Unified error management pipeline.
+- [WithEvents](wiki/General#withevents) - Lifecycle hooks for custom logic.
+- [WithAnonymization](wiki/General#withanonymization) - Secure your data during processing.
 
 ## Why Turbo-Excel?
 Unlike traditional libraries that load the entire file into memory, Turbo-Excel uses a **Forward-only Streaming** approach. This allows you to process files with millions of rows using only a few megabytes of RAM.
