@@ -1046,3 +1046,162 @@ class UsersImport implements SkipsOnError
 }
 ```
 
+# RemembersFullRow
+
+The `RemembersFullRow` concern provides access to the raw, unmapped, and unformatted input data of the current row being imported.
+
+## Usage
+This is particularly useful when you need to access a column that wasn't included in your `WithMapping` or `model()` logic, or for logging purposes.
+
+```php
+use TurboExcel\Import\Concerns\RemembersFullRow;
+use TurboExcel\Import\Concerns\ToModel;
+
+class UsersImport implements ToModel, RemembersFullRow
+{
+    private array $currentRowData;
+
+    public function setFullRow(array $row): void
+    {
+        $this->currentRowData = $row;
+    }
+
+    public function model(array $row)
+    {
+        // $row contains mapped/processed data
+        // $this->currentRowData contains the raw array from the file
+
+        \Log::debug('Processing raw row', $this->currentRowData);
+
+        return new User([...]);
+    }
+}
+```
+
+## Difference from RemembersRowNumber
+- **RemembersRowNumber:** Gives you the numeric index of the current row (e.g., `5`).
+- **RemembersFullRow:** Gives you the actual data array of the entire current row.
+
+## Use Cases
+- Debugging complex spreadsheets.
+- Accessing "hidden" columns that shouldn't be persisted but are needed for logic.
+- Correlation logging during large imports.
+
+# SkipsOnValidation concern
+
+The `SkipsOnValidation` concern allows you to gracefully handle rows that fail validation during the import process without stopping the entire import.
+
+## How it works
+This concern specifically catches `Illuminate\Validation\ValidationException`. If a row fails the rules defined in `WithValidation`, the `onValidationFailed()` method is triggered.
+
+## Usage
+
+```php
+use TurboExcel\Import\Concerns\ToModel;
+use TurboExcel\Import\Concerns\WithValidation;
+use TurboExcel\Import\Concerns\SkipsOnValidation;
+use Illuminate\Validation\ValidationException;
+
+class UsersImport implements ToModel, WithValidation, SkipsOnValidation
+{
+    public function rules(): array
+    {
+        return [
+            'email' => 'required|email|unique:users,email',
+            'name'  => 'required|min:3',
+        ];
+    }
+
+    public function onValidationFailed(ValidationException $e): void
+    {
+        $failures = $e->validator->errors()->all();
+        
+        \Log::warning('Row failed validation: ' . implode(', ', $failures));
+        
+        // You could also collect these to show the user later
+    }
+
+    public function model(array $row)
+    {
+        return new User($row);
+    }
+}
+```
+
+## Difference from SkipsOnFailure
+- **SkipsOnFailure:** Catches *any* exception during row processing (DB errors, logic errors, validation).
+- **SkipsOnValidation:** Specifically targets validation errors. Use this if you want to handle bad user data differently from system failures.
+
+*Note: If both are implemented, `SkipsOnValidation` takes precedence for validation errors.*
+
+# WithBatchSize concern
+
+The `WithBatchSize` concern allows you to define how many models should be buffered in memory before being inserted into the database in a single query.
+
+## Why use it?
+For large imports, inserting one record at a time is slow and creates heavy database load. Batching reduces the number of queries significantly.
+
+*Note: This is a standardized alias for `WithBatchInserts` to provide better API consistency.*
+
+## Usage
+
+```php
+use TurboExcel\Import\Concerns\ToModel;
+use TurboExcel\Import\Concerns\WithBatchSize;
+
+class LargeImport implements ToModel, WithBatchSize
+{
+    public function batchSize(): int
+    {
+        return 1000; // Insert in batches of 1000 records
+    }
+
+    public function model(array $row)
+    {
+        return new User($row);
+    }
+}
+```
+
+## Best Practice
+A batch size between `500` and `2000` is generally optimal for most databases. Sizes that are too large might hit packet size limits or memory constraints.
+
+
+# WithColumnWidths
+
+The `WithColumnWidths` concern allows you to manually set the widths of specific columns in your exported XLSX file.
+
+## Why use it?
+Turbo-Excel focuses on streaming performance, which means it doesn't automatically calculate column widths (as this requires expensive font-width analysis). `WithColumnWidths` gives you a high-performance way to ensure your file data is readable from the start.
+
+## Usage
+
+You can use either column letters (A, B, C...) or 0-based numeric indices.
+
+```php
+use TurboExcel\Concerns\WithColumnWidths;
+use TurboExcel\Concerns\FromCollection;
+
+class UsersExport implements FromCollection, WithColumnWidths
+{
+    public function collection()
+    {
+        return User::all();
+    }
+
+    public function columnWidths(): array
+    {
+        return [
+            'A' => 15, // UUID/Short string
+            'B' => 45, // Email address
+            'C' => 20, // Full Name
+            'D' => 10, // Status
+        ];
+    }
+}
+```
+
+## Tips
+- Standard Excel width for a clear readability of emails is usually around `40` to `50`.
+- Dates usually look best around `15` to `20`.
+- If you don't define a width for a column, it will use the default Excel width (usually around `9.14`).
