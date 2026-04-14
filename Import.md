@@ -1244,3 +1244,36 @@ class SyncedImport implements ToModel, WithInsertStrategy
 ## Notes on Performance
 `UPSERT` is generally the most efficient strategy for synchronizing large datasets as it performs both operations in a single optimized database call.
 
+# WithRowFilter concern
+
+The `WithRowFilter` concern allow you to filter out specific rows *before* they enter the processing pipeline (mapping, validation, or persistence).
+
+## Why use it?
+It is more efficient than returning `null` in `model()` because it prevents Turbo-Excel from even attempting to map or validate the row data.
+
+## Usage
+
+```php
+use TurboExcel\Import\Concerns\WithRowFilter;
+use TurboExcel\Import\Concerns\ToModel;
+
+class CleanImport implements ToModel, WithRowFilter
+{
+    public function filterRow(array $row): bool
+    {
+        // $row contains the raw cells from the file (e.g. ['A' => 'value'])
+        
+        // Skip rows where the first column is empty
+        return !empty($row[0]);
+    }
+
+    public function model(array $row)
+    {
+        return new User($row);
+    }
+}
+```
+
+## How it works
+The `filterRow` check happens as the very first step when reading from the stream. If it returns `false`, Turbo-Excel immediately skips to the next row.
+
