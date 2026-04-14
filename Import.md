@@ -1087,7 +1087,7 @@ class UsersImport implements ToModel, RemembersFullRow
 - Accessing "hidden" columns that shouldn't be persisted but are needed for logic.
 - Correlation logging during large imports.
 
-# SkipsOnValidation concern
+# SkipsOnValidation
 
 The `SkipsOnValidation` concern allows you to gracefully handle rows that fail validation during the import process without stopping the entire import.
 
@@ -1134,7 +1134,7 @@ class UsersImport implements ToModel, WithValidation, SkipsOnValidation
 
 *Note: If both are implemented, `SkipsOnValidation` takes precedence for validation errors.*
 
-# WithBatchSize concern
+# WithBatchSize
 
 The `WithBatchSize` concern allows you to define how many models should be buffered in memory before being inserted into the database in a single query.
 
@@ -1206,7 +1206,7 @@ class UsersExport implements FromCollection, WithColumnWidths
 - Dates usually look best around `15` to `20`.
 - If you don't define a width for a column, it will use the default Excel width (usually around `9.14`).
 
-# WithInsertStrategy concern
+# WithInsertStrategy
 
 The `WithInsertStrategy` concern allows you to explicitly define how your models should be persisted to the database.
 
@@ -1244,7 +1244,7 @@ class SyncedImport implements ToModel, WithInsertStrategy
 ## Notes on Performance
 `UPSERT` is generally the most efficient strategy for synchronizing large datasets as it performs both operations in a single optimized database call.
 
-# WithRowFilter concern
+# WithRowFilter
 
 The `WithRowFilter` concern allow you to filter out specific rows *before* they enter the processing pipeline (mapping, validation, or persistence).
 
