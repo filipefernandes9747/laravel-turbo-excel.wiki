@@ -915,3 +915,175 @@ $import->withProgressBar($bar);
 > [!NOTE]
 > Progress bars are only supported for **synchronous** imports. For queued imports, use the `WithProgress` concern (Cache-based) instead.
 ```
+
+# WithProgressBar
+
+The `WithProgressBar` concern allows you to integrate a console progress bar (e.g., from Symfony/Laravel Artisan commands) into the synchronization import process.
+
+## Interface
+
+`TurboExcel\Import\Concerns\WithProgressBar`
+
+## Usage
+
+Implement the `getProgressBar()` method to return an instance of `Symfony\Component\Console\Helper\ProgressBar`. The importer will automatically set the maximum number of steps based on the file's row count and advance the bar as rows are processed.
+
+### Example
+
+```php
+use TurboExcel\Import\Concerns\WithProgressBar;
+use Symfony\Component\Console\Helper\ProgressBar;
+
+class UsersImport implements WithProgressBar
+{
+    private ProgressBar $progressBar;
+
+    public function __construct(ProgressBar $progressBar)
+    {
+        $this->progressBar = $progressBar;
+    }
+
+    public function getProgressBar(): ProgressBar
+    {
+        return $this->progressBar;
+    }
+}
+```
+
+### In your Artisan Command
+
+```php
+$bar = $this->output->createProgressBar();
+TurboExcel::import(new UsersImport($bar), 'users.xlsx');
+```
+
+# WithMultipleSheets (Import)
+
+The `WithMultipleSheets` concern allows you to import multiple worksheets from a single XLSX file. Each sheet can have its own import logic, headers, and validation.
+
+## Interface
+
+`TurboExcel\Import\Concerns\WithMultipleSheets`
+
+## Usage
+
+Implement the `sheets()` method and return an array of import objects. The keys can be sheet names or indices (starting from 0).
+
+### Example
+
+```php
+use TurboExcel\Import\Concerns\WithMultipleSheets;
+
+class MultiSheetImport implements WithMultipleSheets
+{
+    public function sheets(): array
+    {
+        return [
+            'Monthly Sales' => new SalesImport(),
+            'Inventory'     => new InventoryImport(),
+            // Or by index
+            // 0 => new SalesImport(),
+        ];
+    }
+}
+```
+
+> [!IMPORTANT]
+> This is specifically for **XLSX** files. CSV files do not support multiple sheets.
+
+# ToArray
+
+The `ToArray` concern is a performance optimization for imports. When implemented, each row that completes the pipeline is appended to the result as a plain PHP array instead of a Laravel Collection.
+
+## Interface
+
+`TurboExcel\Import\Concerns\ToArray`
+
+## Usage
+
+This is a marker interface. It is best used when you don't need the extra functionality of Laravel Collections and want to minimize memory usage during large imports.
+
+> [!NOTE]
+> Cannot be used with `ShouldQueue`.
+> Combine with `WithMapping` to shape each entry before it is added to the array.
+
+### Example
+
+```php
+use TurboExcel\Import\Concerns\ToArray;
+use TurboExcel\Import\Concerns\WithMapping;
+
+class StatisticsImport implements ToArray, WithMapping
+{
+    public function map($row): array
+    {
+        return [
+            'id'    => (int) $row[0],
+            'value' => (float) $row[1],
+        ];
+    }
+}
+```
+
+# SkipsUnknownSheets
+
+The `SkipsUnknownSheets` concern allows the importer to gracefully skip sheets that are requested but do not exist in the file, instead of throwing an `UnknownSheetException`.
+
+## Interface
+
+`TurboExcel\Import\Concerns\SkipsUnknownSheets`
+
+## Usage
+
+This is a marker interface. Simply implement it in your import class to enable the graceful skipping behavior.
+
+### Example
+
+```php
+use TurboExcel\Import\Concerns\WithMultipleSheets;
+use TurboExcel\Import\Concerns\SkipsUnknownSheets;
+
+class FastImport implements WithMultipleSheets, SkipsUnknownSheets
+{
+    public function sheets(): array
+    {
+        return [
+            // If 'Data' sheet is not found, it will be skipped
+            'Data' => new DataSheetImport(),
+            'Metadata' => new MetadataSheetImport(),
+        ];
+    }
+}
+```
+
+
+# SkipsOnError
+
+The `SkipsOnError` concern allows you to handle general exceptions that occur during the import process without stopping the entire operation.
+
+## Interface
+
+`TurboExcel\Import\Concerns\SkipsOnError`
+
+## Usage
+
+Implement the `onError()` method to define the logic for handling exceptions. This is useful for logging specific errors or notifying external systems when a row or chunk fails unexpectedly.
+
+### Example
+
+```php
+use TurboExcel\Import\Concerns\SkipsOnError;
+use Throwable;
+
+class UsersImport implements SkipsOnError
+{
+    public function onError(Throwable $e): void
+    {
+        // Log the exception to your preferred channel
+        Log::channel('import_errors')->error($e->getMessage(), [
+            'trace' => $e->getTraceAsString(),
+        ]);
+    }
+}
+```
+
