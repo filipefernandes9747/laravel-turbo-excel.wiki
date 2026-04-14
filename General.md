@@ -36,7 +36,7 @@ class UsersExport implements WithEvents
 }
 ```
 
-# WithErrorHandling concern
+# WithErrorHandling
 
 The `WithErrorHandling` concern provides a unified interface for catching and handling exceptions that occur during both the **Export** and **Import** processes.
 
